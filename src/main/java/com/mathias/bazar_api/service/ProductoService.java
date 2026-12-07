@@ -42,6 +42,19 @@ public class ProductoService implements IProductoService {
     }
 
     @Override
+    public ProductoResponseDTO editarProductoPorId(Long id, ProductoRequestDTO productoRequestDTO) {
+        Producto producto = productoRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id));
+
+        producto.setNombre(productoRequestDTO.getNombre());
+        producto.setMarca(productoRequestDTO.getMarca());
+        producto.setCosto(productoRequestDTO.getCosto());
+        producto.setCantidadDisponible(productoRequestDTO.getCantidadDisponible());
+
+        return ProductoMapper.toDTO(productoRepository.save(producto));
+    }
+
+    @Override
     public void eliminarProductoPorId(Long id) {
         if (!productoRepository.existsById(id))
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id);
