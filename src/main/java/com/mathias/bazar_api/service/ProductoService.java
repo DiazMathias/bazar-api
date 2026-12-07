@@ -1,0 +1,25 @@
+package com.mathias.bazar_api.service;
+
+import com.mathias.bazar_api.dto.producto.ProductoRequestDTO;
+import com.mathias.bazar_api.dto.producto.ProductoResponseDTO;
+import com.mathias.bazar_api.mapper.Mapper;
+import com.mathias.bazar_api.model.Producto;
+import com.mathias.bazar_api.repository.IProductoRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ProductoService implements IProductoService {
+
+    private final IProductoRepository productoRepository;
+
+    public ProductoService(IProductoRepository productoRepository) {
+        this.productoRepository = productoRepository;
+    }
+
+    @Override
+    public ProductoResponseDTO crearProducto(ProductoRequestDTO productoRequestDTO) {
+        Producto producto = productoRepository.save(Mapper.toEntity(productoRequestDTO));
+        return Mapper.toDTO(producto);
+    }
+
+}

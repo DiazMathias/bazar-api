@@ -1,10 +1,9 @@
 package com.mathias.bazar_api.model;
 
-import lombok.AllArgsConstructor;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.List;
