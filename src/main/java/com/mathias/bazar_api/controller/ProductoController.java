@@ -6,9 +6,12 @@ import com.mathias.bazar_api.service.IProductoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 public class ProductoController {
@@ -19,10 +22,16 @@ public class ProductoController {
         this.productoService = productoService;
     }
 
-    @PostMapping("/productos/crear")
+    @PostMapping("/productos")
     public ResponseEntity<ProductoResponseDTO> crearProducto(@RequestBody @Valid ProductoRequestDTO productoRequestDTO) {
         ProductoResponseDTO productoResponseDTO = productoService.crearProducto(productoRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(productoResponseDTO);
+    }
+
+    @GetMapping("/productos")
+    public ResponseEntity<List<ProductoResponseDTO>> listarProductos() {
+        List<ProductoResponseDTO> listaProductosResponseDTO = productoService.listarProductos();
+        return ResponseEntity.status(HttpStatus.OK).body(listaProductosResponseDTO);
     }
 
 }

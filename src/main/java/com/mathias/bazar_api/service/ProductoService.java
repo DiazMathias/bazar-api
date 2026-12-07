@@ -7,6 +7,8 @@ import com.mathias.bazar_api.model.Producto;
 import com.mathias.bazar_api.repository.IProductoRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ProductoService implements IProductoService {
 
@@ -20,6 +22,14 @@ public class ProductoService implements IProductoService {
     public ProductoResponseDTO crearProducto(ProductoRequestDTO productoRequestDTO) {
         Producto producto = productoRepository.save(Mapper.toEntity(productoRequestDTO));
         return Mapper.toDTO(producto);
+    }
+
+    @Override
+    public List<ProductoResponseDTO> listarProductos() {
+        return productoRepository.findAll()
+                .stream()
+                .map(Mapper::toDTO)
+                .toList();
     }
 
 }
