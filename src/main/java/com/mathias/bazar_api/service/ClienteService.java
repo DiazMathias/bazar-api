@@ -1,0 +1,31 @@
+package com.mathias.bazar_api.service;
+
+import com.mathias.bazar_api.dto.cliente.ClienteRequestDTO;
+import com.mathias.bazar_api.dto.cliente.ClienteResponseDTO;
+import com.mathias.bazar_api.mapper.cliente.Mapper;
+import com.mathias.bazar_api.model.Cliente;
+import com.mathias.bazar_api.repository.IClienteRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+public class ClienteService implements IClienteService {
+
+    private final IClienteRepository clienteRepository;
+
+    public ClienteService(IClienteRepository clienteRepository) {
+        this.clienteRepository = clienteRepository;
+    }
+
+    @Override
+    public ClienteResponseDTO crearCliente(ClienteRequestDTO clienteRequestDTO) {
+        if (clienteRepository.existsByDni(clienteRequestDTO.getDni())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe un cliente con ese DNI");
+        }
+
+        Cliente cliente = clienteRepository.save(Mapper.toEntity(clienteRequestDTO));
+        return Mapper.toDTO(cliente);
+    }
+
+}
