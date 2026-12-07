@@ -7,6 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -20,10 +22,10 @@ public class ProductoRequestDTO {
 
     @NotNull
     @PositiveOrZero
-    private Double costo;
+    private BigDecimal costo;
 
     @NotNull
     @PositiveOrZero
-    private Double cantidadDisponible;
+    private Integer cantidadDisponible;
 
 }

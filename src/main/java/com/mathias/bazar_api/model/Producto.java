@@ -8,6 +8,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,14 +18,14 @@ public class Producto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long codigo_producto;
+    private Long codigoProducto;
 
     private String nombre;
 
     private String marca;
 
-    private Double costo;
+    private BigDecimal costo;
 
-    private Double cantidad_disponible;
+    private Integer cantidadDisponible;
 
 }

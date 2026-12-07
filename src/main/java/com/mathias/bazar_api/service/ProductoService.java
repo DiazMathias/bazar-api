@@ -5,7 +5,9 @@ import com.mathias.bazar_api.dto.producto.ProductoResponseDTO;
 import com.mathias.bazar_api.mapper.Mapper;
 import com.mathias.bazar_api.model.Producto;
 import com.mathias.bazar_api.repository.IProductoRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -31,5 +33,13 @@ public class ProductoService implements IProductoService {
                 .map(Mapper::toDTO)
                 .toList();
     }
+
+    @Override
+    public ProductoResponseDTO buscarProductoPorId(Long id) {
+        return productoRepository.findById(id)
+                .map(Mapper::toDTO)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id));
+    }
+
 
 }

@@ -4,6 +4,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -15,8 +17,8 @@ public class ProductoResponseDTO {
 
     private String marca;
 
-    private Double costo;
+    private BigDecimal costo;
 
-    private Double cantidadDisponible;
+    private Integer cantidadDisponible;
 
 }

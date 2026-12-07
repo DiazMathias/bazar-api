@@ -11,17 +11,17 @@ public class Mapper {
         producto.setNombre(productoRequestDTO.getNombre());
         producto.setMarca(productoRequestDTO.getMarca());
         producto.setCosto(productoRequestDTO.getCosto());
-        producto.setCantidad_disponible(productoRequestDTO.getCantidadDisponible());
+        producto.setCantidadDisponible(productoRequestDTO.getCantidadDisponible());
         return producto;
     }
 
     public static ProductoResponseDTO toDTO(Producto producto) {
         ProductoResponseDTO productoResponseDTO = new ProductoResponseDTO();
-        productoResponseDTO.setCodigoProducto(producto.getCodigo_producto());
+        productoResponseDTO.setCodigoProducto(producto.getCodigoProducto());
         productoResponseDTO.setNombre(producto.getNombre());
         productoResponseDTO.setMarca(producto.getMarca());
         productoResponseDTO.setCosto(producto.getCosto());
-        productoResponseDTO.setCantidadDisponible(producto.getCantidad_disponible());
+        productoResponseDTO.setCantidadDisponible(producto.getCantidadDisponible());
         return productoResponseDTO;
     }
 

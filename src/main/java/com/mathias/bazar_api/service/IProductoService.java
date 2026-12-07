@@ -11,4 +11,6 @@ public interface IProductoService {
 
     List<ProductoResponseDTO> listarProductos();
 
+    ProductoResponseDTO buscarProductoPorId(Long id);
+
 }

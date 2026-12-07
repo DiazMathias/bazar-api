@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -16,11 +17,11 @@ public class Venta {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long codigo_venta;
+    private Long codigoVenta;
 
-    private LocalDate fecha_venta;
+    private LocalDate fechaVenta;
 
-    private Double total;
+    private BigDecimal total;
 
     @ManyToMany
     private List<Producto> listaProductos;
