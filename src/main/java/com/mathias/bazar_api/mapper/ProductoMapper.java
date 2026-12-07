@@ -4,7 +4,7 @@ import com.mathias.bazar_api.dto.producto.ProductoRequestDTO;
 import com.mathias.bazar_api.dto.producto.ProductoResponseDTO;
 import com.mathias.bazar_api.model.Producto;
 
-public class Mapper {
+public class ProductoMapper {
 
     public static Producto toEntity(ProductoRequestDTO productoRequestDTO) {
         Producto producto = new Producto();

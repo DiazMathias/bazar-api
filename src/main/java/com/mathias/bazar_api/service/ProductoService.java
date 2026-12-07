@@ -2,7 +2,7 @@ package com.mathias.bazar_api.service;
 
 import com.mathias.bazar_api.dto.producto.ProductoRequestDTO;
 import com.mathias.bazar_api.dto.producto.ProductoResponseDTO;
-import com.mathias.bazar_api.mapper.Mapper;
+import com.mathias.bazar_api.mapper.ProductoMapper;
 import com.mathias.bazar_api.model.Producto;
 import com.mathias.bazar_api.repository.IProductoRepository;
 import org.springframework.http.HttpStatus;
@@ -22,24 +22,31 @@ public class ProductoService implements IProductoService {
 
     @Override
     public ProductoResponseDTO crearProducto(ProductoRequestDTO productoRequestDTO) {
-        Producto producto = productoRepository.save(Mapper.toEntity(productoRequestDTO));
-        return Mapper.toDTO(producto);
+        Producto producto = productoRepository.save(ProductoMapper.toEntity(productoRequestDTO));
+        return ProductoMapper.toDTO(producto);
     }
 
     @Override
     public List<ProductoResponseDTO> listarProductos() {
         return productoRepository.findAll()
                 .stream()
-                .map(Mapper::toDTO)
+                .map(ProductoMapper::toDTO)
                 .toList();
     }
 
     @Override
     public ProductoResponseDTO buscarProductoPorId(Long id) {
         return productoRepository.findById(id)
-                .map(Mapper::toDTO)
+                .map(ProductoMapper::toDTO)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id));
     }
 
+    @Override
+    public void eliminarProductoPorId(Long id) {
+        if (!productoRepository.existsById(id))
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id);
+
+        productoRepository.deleteById(id);
+    }
 
 }

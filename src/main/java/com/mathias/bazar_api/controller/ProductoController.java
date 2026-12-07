@@ -33,7 +33,13 @@ public class ProductoController {
 
     @GetMapping("/productos/{id}")
     public ResponseEntity<ProductoResponseDTO> buscarProductoPorId(@PathVariable Long id) {
-        return ResponseEntity.ok(productoService.buscarProductoPorId(id));
+        return ResponseEntity.status(HttpStatus.OK).body(productoService.buscarProductoPorId(id));
+    }
+
+    @DeleteMapping("/productos/{id}")
+    public ResponseEntity<Void> eliminarProductoPorId(@PathVariable Long id) {
+        productoService.eliminarProductoPorId(id);
+        return ResponseEntity.status(HttpStatus.OK).build();
     }
 
 }

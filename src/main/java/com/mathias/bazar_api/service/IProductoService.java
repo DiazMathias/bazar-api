@@ -13,4 +13,6 @@ public interface IProductoService {
 
     ProductoResponseDTO buscarProductoPorId(Long id);
 
+    void eliminarProductoPorId(Long id);
+
 }
