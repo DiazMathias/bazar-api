@@ -71,13 +71,11 @@ public class VentaService implements IVentaService {
     }
 
     private Producto buscarProducto(Long idProducto) {
-        return productoRepository.findById(idProducto)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + idProducto));
+        return productoRepository.findById(idProducto).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + idProducto));
     }
 
     private Cliente buscarCliente(Long idCliente) {
-        return clienteRepository.findById(idCliente)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + idCliente));
+        return clienteRepository.findById(idCliente).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + idCliente));
     }
 
 }

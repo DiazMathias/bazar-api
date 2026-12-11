@@ -33,23 +33,17 @@ public class ClienteService implements IClienteService {
 
     @Override
     public List<ClienteResponseDTO> listarClientes() {
-        return clienteRepository.findAll()
-                .stream()
-                .map(ClienteMapper::toDTO)
-                .toList();
+        return clienteRepository.findAll().stream().map(ClienteMapper::toDTO).toList();
     }
 
     @Override
     public ClienteResponseDTO buscarClientePorId(Long id) {
-        return clienteRepository.findById(id)
-                .map(ClienteMapper::toDTO)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + id));
+        return clienteRepository.findById(id).map(ClienteMapper::toDTO).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + id));
     }
 
     @Override
     public ClienteResponseDTO editarClientePorId(Long id, ClienteRequestDTO clienteRequestDTO) {
-        Cliente cliente = clienteRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + id));
+        Cliente cliente = clienteRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + id));
 
         if (clienteRepository.existsByDniAndIdClienteNot(clienteRequestDTO.getDni(), id)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe un cliente con ese DNI");

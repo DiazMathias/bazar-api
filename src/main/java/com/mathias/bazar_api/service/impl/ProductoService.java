@@ -29,23 +29,17 @@ public class ProductoService implements IProductoService {
 
     @Override
     public List<ProductoResponseDTO> listarProductos() {
-        return productoRepository.findAll()
-                .stream()
-                .map(ProductoMapper::toDTO)
-                .toList();
+        return productoRepository.findAll().stream().map(ProductoMapper::toDTO).toList();
     }
 
     @Override
     public ProductoResponseDTO buscarProductoPorId(Long id) {
-        return productoRepository.findById(id)
-                .map(ProductoMapper::toDTO)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id));
+        return productoRepository.findById(id).map(ProductoMapper::toDTO).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id));
     }
 
     @Override
     public ProductoResponseDTO editarProductoPorId(Long id, ProductoRequestDTO productoRequestDTO) {
-        Producto producto = productoRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id));
+        Producto producto = productoRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id));
 
         producto.setNombre(productoRequestDTO.getNombre());
         producto.setMarca(productoRequestDTO.getMarca());

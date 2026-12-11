@@ -13,9 +13,7 @@ public class VentaMapper {
         ventaResponseDTO.setFechaVenta(venta.getFechaVenta());
         ventaResponseDTO.setTotalVenta(venta.getTotalVenta());
         ventaResponseDTO.setCliente(ClienteMapper.toDTO(venta.getCliente()));
-        ventaResponseDTO.setDetalles(venta.getListaDetalleVenta().stream()
-                .map(VentaMapper::toDTO)
-                .toList());
+        ventaResponseDTO.setDetalles(venta.getListaDetalleVenta().stream().map(VentaMapper::toDTO).toList());
         return ventaResponseDTO;
     }
 

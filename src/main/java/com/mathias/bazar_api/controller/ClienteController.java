@@ -20,27 +20,27 @@ public class ClienteController {
     }
 
     @PostMapping("/clientes")
-    public ResponseEntity<ClienteResponseDTO> crearCliente(@RequestBody @Valid ClienteRequestDTO clienteRequestDTO){
+    public ResponseEntity<ClienteResponseDTO> crearCliente(@RequestBody @Valid ClienteRequestDTO clienteRequestDTO) {
         return ResponseEntity.status(HttpStatus.CREATED).body(clienteService.crearCliente(clienteRequestDTO));
     }
 
     @GetMapping("/clientes")
-    public ResponseEntity<List<ClienteResponseDTO>> listarClientes(){
+    public ResponseEntity<List<ClienteResponseDTO>> listarClientes() {
         return ResponseEntity.status(HttpStatus.OK).body(clienteService.listarClientes());
     }
 
     @GetMapping("/clientes/{id}")
-    public ResponseEntity<ClienteResponseDTO> buscarClientePorId(@PathVariable Long id){
+    public ResponseEntity<ClienteResponseDTO> buscarClientePorId(@PathVariable Long id) {
         return ResponseEntity.status(HttpStatus.OK).body(clienteService.buscarClientePorId(id));
     }
 
     @PutMapping("/clientes/{id}")
-    public ResponseEntity<ClienteResponseDTO> editarClientePorId(@PathVariable Long id, @RequestBody @Valid ClienteRequestDTO clienteRequestDTO){
+    public ResponseEntity<ClienteResponseDTO> editarClientePorId(@PathVariable Long id, @RequestBody @Valid ClienteRequestDTO clienteRequestDTO) {
         return ResponseEntity.status(HttpStatus.OK).body(clienteService.editarClientePorId(id, clienteRequestDTO));
     }
 
     @DeleteMapping("/clientes/{id}")
-    public ResponseEntity<Void>  eliminarClientePorId(@PathVariable Long id){
+    public ResponseEntity<Void> eliminarClientePorId(@PathVariable Long id) {
         clienteService.eliminarClientePorId(id);
         return ResponseEntity.status(HttpStatus.OK).build();
     }
