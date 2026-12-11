@@ -1,10 +1,10 @@
-package com.mathias.bazar_api.mapper.cliente;
+package com.mathias.bazar_api.mapper;
 
 import com.mathias.bazar_api.dto.cliente.ClienteRequestDTO;
 import com.mathias.bazar_api.dto.cliente.ClienteResponseDTO;
 import com.mathias.bazar_api.model.Cliente;
 
-public class Mapper {
+public class ClienteMapper {
 
     public static Cliente toEntity(ClienteRequestDTO clienteRequestDTO) {
         Cliente cliente = new Cliente();
