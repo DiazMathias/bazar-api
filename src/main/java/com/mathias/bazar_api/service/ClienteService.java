@@ -46,6 +46,21 @@ public class ClienteService implements IClienteService {
     }
 
     @Override
+    public ClienteResponseDTO editarClientePorId(Long id, ClienteRequestDTO clienteRequestDTO) {
+        Cliente cliente = clienteRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + id));
+
+        if (clienteRepository.existsByDniAndIdClienteNot(clienteRequestDTO.getDni(), id))
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe un cliente con ese DNI");
+
+        cliente.setNombre(clienteRequestDTO.getNombre());
+        cliente.setApellido(clienteRequestDTO.getApellido());
+        cliente.setDni(clienteRequestDTO.getDni());
+
+        return Mapper.toDTO(clienteRepository.save(cliente));
+    }
+
+    @Override
     public void eliminarClientePorId(Long id) {
         if (!clienteRepository.existsById(id))
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + id);

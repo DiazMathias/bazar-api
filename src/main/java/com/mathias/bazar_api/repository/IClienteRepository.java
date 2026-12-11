@@ -7,4 +7,6 @@ public interface IClienteRepository extends JpaRepository<Cliente, Long> {
 
     boolean existsByDni(String dni);
 
+    boolean existsByDniAndIdClienteNot(String dni, Long idCliente);
+
 }

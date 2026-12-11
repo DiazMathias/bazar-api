@@ -34,6 +34,11 @@ public class ClienteController {
         return ResponseEntity.status(HttpStatus.OK).body(clienteService.buscarClientePorId(id));
     }
 
+    @PutMapping("/clientes/{id}")
+    public ResponseEntity<ClienteResponseDTO> editarClientePorId(@PathVariable Long id, @RequestBody @Valid ClienteRequestDTO clienteRequestDTO){
+        return ResponseEntity.status(HttpStatus.OK).body(clienteService.editarClientePorId(id, clienteRequestDTO));
+    }
+
     @DeleteMapping("/clientes/{id}")
     public ResponseEntity<Void>  eliminarClientePorId(@PathVariable Long id){
         clienteService.eliminarClientePorId(id);

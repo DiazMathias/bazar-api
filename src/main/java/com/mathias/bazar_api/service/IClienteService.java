@@ -13,6 +13,8 @@ public interface IClienteService {
 
        ClienteResponseDTO buscarClientePorId(Long id);
 
+       ClienteResponseDTO editarClientePorId(Long id, ClienteRequestDTO clienteRequestDTO);
+
        void eliminarClientePorId(Long id);
 
 }
