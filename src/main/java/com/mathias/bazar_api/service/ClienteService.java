@@ -38,4 +38,11 @@ public class ClienteService implements IClienteService {
                 .toList();
     }
 
+    @Override
+    public ClienteResponseDTO buscarClientePorId(Long id) {
+        return clienteRepository.findById(id)
+                .map(Mapper::toDTO)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + id));
+    }
+
 }

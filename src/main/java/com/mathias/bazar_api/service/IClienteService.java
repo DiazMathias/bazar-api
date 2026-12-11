@@ -11,4 +11,6 @@ public interface IClienteService {
 
        List<ClienteResponseDTO> listarClientes();
 
+       ClienteResponseDTO buscarClientePorId(Long id);
+
 }
