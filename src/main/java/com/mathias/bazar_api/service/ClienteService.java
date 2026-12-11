@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 public class ClienteService implements IClienteService {
 
@@ -26,6 +28,14 @@ public class ClienteService implements IClienteService {
 
         Cliente cliente = clienteRepository.save(Mapper.toEntity(clienteRequestDTO));
         return Mapper.toDTO(cliente);
+    }
+
+    @Override
+    public List<ClienteResponseDTO> listarClientes() {
+        return clienteRepository.findAll()
+                .stream()
+                .map(Mapper::toDTO)
+                .toList();
     }
 
 }
