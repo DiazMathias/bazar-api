@@ -57,8 +57,9 @@ public class ProductoService implements IProductoService {
 
     @Override
     public void eliminarProductoPorId(Long id) {
-        if (!productoRepository.existsById(id))
+        if (!productoRepository.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id);
+        }
 
         productoRepository.deleteById(id);
     }
