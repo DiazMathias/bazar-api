@@ -34,4 +34,10 @@ public class ClienteController {
         return ResponseEntity.status(HttpStatus.OK).body(clienteService.buscarClientePorId(id));
     }
 
+    @DeleteMapping("/clientes/{id}")
+    public ResponseEntity<Void>  eliminarClientePorId(@PathVariable Long id){
+        clienteService.eliminarClientePorId(id);
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
 }

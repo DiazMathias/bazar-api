@@ -45,4 +45,12 @@ public class ClienteService implements IClienteService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + id));
     }
 
+    @Override
+    public void eliminarClientePorId(Long id) {
+        if (!clienteRepository.existsById(id))
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + id);
+
+        clienteRepository.deleteById(id);
+    }
+
 }
