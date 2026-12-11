@@ -29,4 +29,8 @@ public class DetalleVenta {
     @Column(nullable = false)
     private BigDecimal precioUnitario;
 
+    public BigDecimal calcularSubtotal() {
+        return precioUnitario.multiply(BigDecimal.valueOf(cantidad));
+    }
+
 }

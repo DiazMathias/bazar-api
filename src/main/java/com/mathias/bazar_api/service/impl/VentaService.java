@@ -19,8 +19,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 @Service
 public class VentaService implements IVentaService {
@@ -42,30 +40,34 @@ public class VentaService implements IVentaService {
         venta.setFechaVenta(LocalDate.now());
         venta.setCliente(buscarCliente(ventaRequestDTO.getIdCliente()));
 
-        List<DetalleVenta> listaDetalleVenta = new ArrayList<>();
         BigDecimal total = BigDecimal.ZERO;
-        for (DetalleVentaRequestDTO detalleVentaRequestDTO : ventaRequestDTO.getDetalles()) {
-            Producto producto = buscarProducto(detalleVentaRequestDTO.getIdProducto());
-
-            if (producto.getCantidadDisponible() < detalleVentaRequestDTO.getCantidad()) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT, "Stock insuficiente para el producto: " + producto.getNombre());
-            }
-            producto.setCantidadDisponible(producto.getCantidadDisponible() - detalleVentaRequestDTO.getCantidad());
-
-            DetalleVenta detalleVenta = new DetalleVenta();
-            detalleVenta.setVenta(venta);
-            detalleVenta.setProducto(producto);
-            detalleVenta.setCantidad(detalleVentaRequestDTO.getCantidad());
-            detalleVenta.setPrecioUnitario(producto.getPrecioUnitario());
-            listaDetalleVenta.add(detalleVenta);
-
-            total = total.add(detalleVenta.getPrecioUnitario().multiply(BigDecimal.valueOf(detalleVenta.getCantidad())));
+        for (DetalleVentaRequestDTO item : ventaRequestDTO.getDetalles()) {
+            DetalleVenta detalle = crearDetalle(venta, item);
+            venta.getListaDetalleVenta().add(detalle);
+            total = total.add(detalle.calcularSubtotal());
         }
-
-        venta.setListaDetalleVenta(listaDetalleVenta);
         venta.setTotalVenta(total);
 
         return VentaMapper.toDTO(ventaRepository.save(venta));
+    }
+
+    private DetalleVenta crearDetalle(Venta venta, DetalleVentaRequestDTO item) {
+        Producto producto = buscarProducto(item.getIdProducto());
+        descontarStock(producto, item.getCantidad());
+
+        DetalleVenta detalle = new DetalleVenta();
+        detalle.setVenta(venta);
+        detalle.setProducto(producto);
+        detalle.setCantidad(item.getCantidad());
+        detalle.setPrecioUnitario(producto.getPrecioUnitario());
+        return detalle;
+    }
+
+    private void descontarStock(Producto producto, Integer cantidad) {
+        if (producto.getCantidadDisponible() < cantidad) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Stock insuficiente para el producto: " + producto.getNombre());
+        }
+        producto.setCantidadDisponible(producto.getCantidadDisponible() - cantidad);
     }
 
     private Producto buscarProducto(Long idProducto) {
