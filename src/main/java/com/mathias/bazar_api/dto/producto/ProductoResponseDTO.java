@@ -11,13 +11,13 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class ProductoResponseDTO {
 
-    private Long codigoProducto;
+    private Long idProducto;
 
     private String nombre;
 
     private String marca;
 
-    private BigDecimal costo;
+    private BigDecimal precioUnitario;
 
     private Integer cantidadDisponible;
 

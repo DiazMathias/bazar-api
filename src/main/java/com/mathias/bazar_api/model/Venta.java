@@ -18,13 +18,13 @@ public class Venta {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long codigoVenta;
+    private Long idVenta;
 
     @Column(nullable = false)
     private LocalDate fechaVenta;
 
     @Column(nullable = false)
-    private BigDecimal total;
+    private BigDecimal totalVenta;
 
     @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DetalleVenta> listaDetalleVenta = new ArrayList<>();

@@ -15,7 +15,7 @@ public class Producto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long codigoProducto;
+    private Long idProducto;
 
     @Column(nullable = false)
     private String nombre;
@@ -24,7 +24,7 @@ public class Producto {
     private String marca;
 
     @Column(nullable = false)
-    private BigDecimal costo;
+    private BigDecimal precioUnitario;
 
     @Column(nullable = false)
     private Integer cantidadDisponible;

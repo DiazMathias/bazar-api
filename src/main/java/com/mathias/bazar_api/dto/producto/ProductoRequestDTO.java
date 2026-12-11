@@ -22,7 +22,7 @@ public class ProductoRequestDTO {
 
     @NotNull
     @PositiveOrZero
-    private BigDecimal costo;
+    private BigDecimal precioUnitario;
 
     @NotNull
     @PositiveOrZero

@@ -27,6 +27,6 @@ public class DetalleVenta {
     private Integer cantidad;
 
     @Column(nullable = false)
-    private BigDecimal costo;
+    private BigDecimal precioUnitario;
 
 }

@@ -49,7 +49,7 @@ public class ProductoService implements IProductoService {
 
         producto.setNombre(productoRequestDTO.getNombre());
         producto.setMarca(productoRequestDTO.getMarca());
-        producto.setCosto(productoRequestDTO.getCosto());
+        producto.setPrecioUnitario(productoRequestDTO.getPrecioUnitario());
         producto.setCantidadDisponible(productoRequestDTO.getCantidadDisponible());
 
         return ProductoMapper.toDTO(productoRepository.save(producto));
