@@ -15,11 +15,13 @@ public class Cliente {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idCliente;
 
+    @Column(nullable = false)
     private String nombre;
 
+    @Column(nullable = false)
     private String apellido;
 
-    @Column(unique = true)
+    @Column(nullable = false, unique = true)
     private String dni;
 
 }

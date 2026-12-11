@@ -7,6 +7,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Getter
@@ -19,14 +20,16 @@ public class Venta {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long codigoVenta;
 
+    @Column(nullable = false)
     private LocalDate fechaVenta;
 
+    @Column(nullable = false)
     private BigDecimal total;
 
-    @ManyToMany
-    private List<Producto> listaProductos;
+    @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<DetalleVenta> listaDetalleVenta = new ArrayList<>();
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     private Cliente cliente;
 
 }
