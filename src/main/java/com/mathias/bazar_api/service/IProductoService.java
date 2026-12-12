@@ -11,6 +11,8 @@ public interface IProductoService {
 
     List<ProductoResponseDTO> listarProductos();
 
+    List<ProductoResponseDTO> listarProductosFaltantes();
+
     ProductoResponseDTO buscarProductoPorId(Long id);
 
     ProductoResponseDTO editarProductoPorId(Long id, ProductoRequestDTO productoRequestDTO);

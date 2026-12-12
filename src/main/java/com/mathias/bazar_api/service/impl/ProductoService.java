@@ -33,6 +33,11 @@ public class ProductoService implements IProductoService {
     }
 
     @Override
+    public List<ProductoResponseDTO> listarProductosFaltantes() {
+        return productoRepository.findAll().stream().filter(producto -> producto.getCantidadDisponible() < 5).map(ProductoMapper::toDTO).toList();
+    }
+
+    @Override
     public ProductoResponseDTO buscarProductoPorId(Long id) {
         return productoRepository.findById(id).map(ProductoMapper::toDTO).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id));
     }

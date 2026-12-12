@@ -31,6 +31,12 @@ public class ProductoController {
         return ResponseEntity.status(HttpStatus.OK).body(listaProductosResponseDTO);
     }
 
+    @GetMapping("/productos/falta_stock")
+    public ResponseEntity<List<ProductoResponseDTO>> listarProductosFaltantes() {
+        List<ProductoResponseDTO> listaProductosResponseDTO = productoService.listarProductosFaltantes();
+        return ResponseEntity.status(HttpStatus.OK).body(listaProductosResponseDTO);
+    }
+
     @GetMapping("/productos/{id}")
     public ResponseEntity<ProductoResponseDTO> buscarProductoPorId(@PathVariable Long id) {
         return ResponseEntity.status(HttpStatus.OK).body(productoService.buscarProductoPorId(id));
