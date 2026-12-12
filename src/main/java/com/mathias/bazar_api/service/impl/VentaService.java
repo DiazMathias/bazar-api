@@ -51,6 +51,11 @@ public class VentaService implements IVentaService {
         return VentaMapper.toDTO(ventaRepository.save(venta));
     }
 
+    @Override
+    public VentaResponseDTO buscarVentaPorId(Long id) {
+        return ventaRepository.findById(id).map(VentaMapper::toDTO).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Venta no encontrada: " + id));
+    }
+
     private DetalleVenta crearDetalle(Venta venta, DetalleVentaRequestDTO item) {
         Producto producto = buscarProducto(item.getIdProducto());
         descontarStock(producto, item.getCantidad());

@@ -1,0 +1,30 @@
+package com.mathias.bazar_api.controller;
+
+import com.mathias.bazar_api.dto.venta.VentaRequestDTO;
+import com.mathias.bazar_api.dto.venta.VentaResponseDTO;
+import com.mathias.bazar_api.service.IVentaService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class VentaController {
+
+    private final IVentaService ventaService;
+
+    public VentaController(IVentaService ventaService) {
+        this.ventaService = ventaService;
+    }
+
+    @PostMapping("/ventas")
+    public ResponseEntity<VentaResponseDTO> crearVenta(@RequestBody @Valid VentaRequestDTO ventaRequestDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ventaService.crearVenta(ventaRequestDTO));
+    }
+
+    @GetMapping("/ventas/{id}")
+    public ResponseEntity<VentaResponseDTO> buscarVentaPorId(@PathVariable Long id) {
+        return ResponseEntity.status(HttpStatus.OK).body(ventaService.buscarVentaPorId(id));
+    }
+
+}

@@ -7,4 +7,6 @@ public interface IVentaService {
 
     VentaResponseDTO crearVenta(VentaRequestDTO ventaRequestDTO);
 
+    VentaResponseDTO buscarVentaPorId(Long id);
+
 }
