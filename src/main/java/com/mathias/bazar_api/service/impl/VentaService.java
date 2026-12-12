@@ -19,6 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Service
 public class VentaService implements IVentaService {
@@ -49,6 +50,11 @@ public class VentaService implements IVentaService {
         venta.setTotalVenta(total);
 
         return VentaMapper.toDTO(ventaRepository.save(venta));
+    }
+
+    @Override
+    public List<VentaResponseDTO> listarVentas() {
+        return ventaRepository.findAll().stream().map(VentaMapper::toDTO).toList();
     }
 
     @Override

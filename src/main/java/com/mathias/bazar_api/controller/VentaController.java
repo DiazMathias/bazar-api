@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 public class VentaController {
 
@@ -20,6 +22,11 @@ public class VentaController {
     @PostMapping("/ventas")
     public ResponseEntity<VentaResponseDTO> crearVenta(@RequestBody @Valid VentaRequestDTO ventaRequestDTO) {
         return ResponseEntity.status(HttpStatus.CREATED).body(ventaService.crearVenta(ventaRequestDTO));
+    }
+
+    @GetMapping("/ventas")
+    public ResponseEntity<List<VentaResponseDTO>> listarVentas() {
+        return ResponseEntity.status(HttpStatus.OK).body(ventaService.listarVentas());
     }
 
     @GetMapping("/ventas/{id}")
