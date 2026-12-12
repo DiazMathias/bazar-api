@@ -13,6 +13,8 @@ public interface IVentaService {
 
     VentaResponseDTO buscarVentaPorId(Long id);
 
+    VentaResponseDTO editarVentaPorId(Long id, VentaRequestDTO ventaRequestDTO);
+
     void eliminarVentaPorId(Long id);
 
 }

@@ -63,6 +63,30 @@ public class VentaService implements IVentaService {
     }
 
     @Override
+    @Transactional
+    public VentaResponseDTO editarVentaPorId(Long id, VentaRequestDTO ventaRequestDTO) {
+        Venta venta = ventaRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Venta no encontrada: " + id));
+
+        for (DetalleVenta detalle : venta.getListaDetalleVenta()) {
+            Producto producto = detalle.getProducto();
+            producto.setCantidadDisponible(producto.getCantidadDisponible() + detalle.getCantidad());
+        }
+        venta.getListaDetalleVenta().clear();
+
+        venta.setCliente(buscarCliente(ventaRequestDTO.getIdCliente()));
+
+        BigDecimal total = BigDecimal.ZERO;
+        for (DetalleVentaRequestDTO item : ventaRequestDTO.getDetalles()) {
+            DetalleVenta detalle = crearDetalle(venta, item);
+            venta.getListaDetalleVenta().add(detalle);
+            total = total.add(detalle.calcularSubtotal());
+        }
+        venta.setTotalVenta(total);
+
+        return VentaMapper.toDTO(ventaRepository.save(venta));
+    }
+
+    @Override
     public void eliminarVentaPorId(Long id) {
         if (!ventaRepository.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Venta no encontrada: " + id);

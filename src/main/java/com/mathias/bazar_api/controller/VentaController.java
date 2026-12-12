@@ -34,6 +34,11 @@ public class VentaController {
         return ResponseEntity.status(HttpStatus.OK).body(ventaService.buscarVentaPorId(id));
     }
 
+    @PutMapping("/ventas/{id}")
+    public ResponseEntity<VentaResponseDTO> editarVentaPorId(@PathVariable Long id, @RequestBody @Valid VentaRequestDTO ventaRequestDTO) {
+        return ResponseEntity.status(HttpStatus.OK).body(ventaService.editarVentaPorId(id, ventaRequestDTO));
+    }
+
     @DeleteMapping("/ventas/{id}")
     public ResponseEntity<Void> eliminarVentaPorId(@PathVariable Long id) {
         ventaService.eliminarVentaPorId(id);
