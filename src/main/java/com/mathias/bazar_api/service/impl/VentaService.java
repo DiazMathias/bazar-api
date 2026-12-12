@@ -56,6 +56,15 @@ public class VentaService implements IVentaService {
         return ventaRepository.findById(id).map(VentaMapper::toDTO).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Venta no encontrada: " + id));
     }
 
+    @Override
+    public void eliminarVentaPorId(Long id) {
+        if (!ventaRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Venta no encontrada: " + id);
+        }
+
+        ventaRepository.deleteById(id);
+    }
+
     private DetalleVenta crearDetalle(Venta venta, DetalleVentaRequestDTO item) {
         Producto producto = buscarProducto(item.getIdProducto());
         descontarStock(producto, item.getCantidad());
@@ -72,6 +81,7 @@ public class VentaService implements IVentaService {
         if (producto.getCantidadDisponible() < cantidad) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Stock insuficiente para el producto: " + producto.getNombre());
         }
+
         producto.setCantidadDisponible(producto.getCantidadDisponible() - cantidad);
     }
 
