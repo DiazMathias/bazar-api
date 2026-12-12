@@ -2,6 +2,7 @@ package com.mathias.bazar_api.service.impl;
 
 import com.mathias.bazar_api.dto.venta.DetalleVentaRequestDTO;
 import com.mathias.bazar_api.dto.venta.DetalleVentaResponseDTO;
+import com.mathias.bazar_api.dto.venta.ResumenVentasDiaResponseDTO;
 import com.mathias.bazar_api.dto.venta.VentaRequestDTO;
 import com.mathias.bazar_api.dto.venta.VentaResponseDTO;
 import com.mathias.bazar_api.mapper.VentaMapper;
@@ -67,6 +68,18 @@ public class VentaService implements IVentaService {
     @Override
     public VentaResponseDTO buscarVentaPorId(Long id) {
         return ventaRepository.findById(id).map(VentaMapper::toDTO).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Venta no encontrada: " + id));
+    }
+
+    @Override
+    public ResumenVentasDiaResponseDTO obtenerResumenVentasPorFecha(LocalDate fechaVenta) {
+        List<Venta> ventas = ventaRepository.findByFechaVenta(fechaVenta);
+
+        BigDecimal montoTotal = BigDecimal.ZERO;
+        for (Venta venta : ventas) {
+            montoTotal = montoTotal.add(venta.getTotalVenta());
+        }
+
+        return new ResumenVentasDiaResponseDTO(fechaVenta, montoTotal, ventas.size());
     }
 
     @Override
