@@ -1,10 +1,6 @@
 package com.mathias.bazar_api.service.impl;
 
-import com.mathias.bazar_api.dto.venta.DetalleVentaRequestDTO;
-import com.mathias.bazar_api.dto.venta.DetalleVentaResponseDTO;
-import com.mathias.bazar_api.dto.venta.ResumenVentasDiaResponseDTO;
-import com.mathias.bazar_api.dto.venta.VentaRequestDTO;
-import com.mathias.bazar_api.dto.venta.VentaResponseDTO;
+import com.mathias.bazar_api.dto.venta.*;
 import com.mathias.bazar_api.mapper.VentaMapper;
 import com.mathias.bazar_api.model.Cliente;
 import com.mathias.bazar_api.model.DetalleVenta;

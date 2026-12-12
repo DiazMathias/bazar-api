@@ -32,7 +32,7 @@ public class VentaController {
         return ResponseEntity.status(HttpStatus.OK).body(ventaService.listarVentas());
     }
 
-    @GetMapping("/ventas/productos/{id}")
+    @GetMapping("/ventas/{id}/detalles")
     public ResponseEntity<List<DetalleVentaResponseDTO>> listarDetalleVentaPorId(@PathVariable Long id) {
         List<DetalleVentaResponseDTO> listaDetallesVentaDTO = ventaService.listarDetalleVentaPorId(id);
         return ResponseEntity.status(HttpStatus.OK).body(listaDetallesVentaDTO);
