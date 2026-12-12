@@ -17,7 +17,7 @@ public class VentaMapper {
         return ventaResponseDTO;
     }
 
-    private static DetalleVentaResponseDTO toDTO(DetalleVenta detalle) {
+    public static DetalleVentaResponseDTO toDTO(DetalleVenta detalle) {
         DetalleVentaResponseDTO detalleResponseDTO = new DetalleVentaResponseDTO();
         detalleResponseDTO.setIdProducto(detalle.getProducto().getIdProducto());
         detalleResponseDTO.setNombreProducto(detalle.getProducto().getNombre());

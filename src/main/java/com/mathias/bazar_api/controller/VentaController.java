@@ -1,5 +1,6 @@
 package com.mathias.bazar_api.controller;
 
+import com.mathias.bazar_api.dto.venta.DetalleVentaResponseDTO;
 import com.mathias.bazar_api.dto.venta.VentaRequestDTO;
 import com.mathias.bazar_api.dto.venta.VentaResponseDTO;
 import com.mathias.bazar_api.service.IVentaService;
@@ -27,6 +28,12 @@ public class VentaController {
     @GetMapping("/ventas")
     public ResponseEntity<List<VentaResponseDTO>> listarVentas() {
         return ResponseEntity.status(HttpStatus.OK).body(ventaService.listarVentas());
+    }
+
+    @GetMapping("/ventas/productos/{id}")
+    public ResponseEntity<List<DetalleVentaResponseDTO>> listarDetalleVentaPorId(@PathVariable Long id) {
+        List<DetalleVentaResponseDTO> listaDetallesVentaDTO = ventaService.listarDetalleVentaPorId(id);
+        return ResponseEntity.status(HttpStatus.OK).body(listaDetallesVentaDTO);
     }
 
     @GetMapping("/ventas/{id}")
